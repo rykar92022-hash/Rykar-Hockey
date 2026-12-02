@@ -330,8 +330,7 @@ async function loadGames() {
 
     const data = await response.json();
 
-    allGames = (data.gamesByDate || [])
-      .flatMap(day => day.games || []);
+    allGames = data.games || [];
 
     allGames.sort((a, b) => {
       const liveStates = ["LIVE", "CRIT", "INTR"];
